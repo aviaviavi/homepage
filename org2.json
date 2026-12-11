@@ -6,6 +6,7 @@
         "outDir": "./docs",
         "include": [
           "index.org",
+          "oakland-chess.org",
           "posts/**/*.org"
         ],
         "ignore": [

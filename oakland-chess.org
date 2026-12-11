@@ -1,0 +1,412 @@
+#+TITLE: Oakland Chess Calendar
+#+DESCRIPTION: Find casual games, lessons and tournaments in Oakland. Pick a date for times, directions and calendar invites.
+#+HTML_HEAD_EXTRA: <meta name="referrer" content="no-referrer">
+#+HTML_HEAD_EXTRA: <link rel="alternate" type="text/calendar" title="Oakland Chess Calendar" href="https://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics">
+
+#+begin_export html
+<style>
+:root{--ink:#153c32;--paper:#f8f6ee;--line:#d6dbd1;--muted:#52685e;--rust:#a6371c;--cream:#fffef9;--play:#12654e;--learn:#534695;--match:#a6371c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 ui-sans-serif,system-ui,sans-serif}
+button,select,a{color:inherit;font:inherit;touch-action:manipulation}
+button,select{background:none;border:1px solid var(--line);border-radius:3px;cursor:pointer;font-size:14px;font-weight:630;min-height:40px;padding:0 13px}
+button:hover,select:hover,.action:hover{background:#e6ecde}
+:focus-visible{outline:3px solid #ca592c;outline-offset:-2px}
+a{text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(29px,4.5vw,56px)}
+h2{font-size:clamp(24px,2.5vw,32px)}
+h3{font-size:26px}
+#content{max-width:none;line-height:inherit}
+#postamble{display:none}
+main{max-width:1260px;margin:auto;padding:0 3.5%}
+header,.row,.bar,.controls,.actions,.legend{display:flex;align-items:center;gap:10px}
+header{gap:12px;padding-top:26px;padding-bottom:22px}
+header::before{content:"♞";color:var(--ink);width:55px;aspect-ratio:1;display:grid;place-items:center;flex:none;font:56px/1 Georgia,serif}
+header::after{content:"";height:24px;width:96px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/24px 24px;margin-left:auto}
+.bar{border-block:1px solid var(--line);padding:13px 0;flex-wrap:wrap;margin-bottom:22px}
+#today{background:var(--ink);color:white;margin-left:auto}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,3vw,42px);align-items:start}
+.layout>section{min-width:0}
+.month{position:sticky;top:14px;align-self:start}
+.row{justify-content:space-between;margin-bottom:16px}
+.controls{gap:5px}
+.controls button{font:24px/1 Georgia,serif;width:42px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.dow{text-align:center;color:var(--muted);font-size:12px;font-weight:650;padding:7px 0;background:var(--paper)}
+.cell{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;padding:6px 4px;min-height:99px;font-variant-numeric:tabular-nums;background:var(--cream);border:0;border-radius:0;overflow:hidden}
+.number{padding-left:4px}
+.adjacent{background:#f0efe7;color:#63756c}
+.range{background:#e2ebdc;border-color:#b2c9b4}
+.cell[aria-current=date] .number{color:var(--rust);font-weight:850}
+.cell[aria-current=date] .number:after{content:' •'}
+.cell[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.cell[aria-pressed=true] .number{color:white}
+.play{--tone:var(--play);--pale:#d2ebdf}
+.learn{--tone:var(--learn);--pale:#ece7fa}
+.match{--tone:var(--match);--pale:#ffe2ce}
+.chip,.tag{color:var(--tone)}
+.venue,.chip{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.venue{padding:1px 0 2px 3px;font-weight:720}
+.chip{padding-left:4px;border-left:2px solid var(--tone);font-weight:500}
+.cell[aria-pressed=true] .venue{color:white}
+#jump{font:inherit;letter-spacing:inherit;border:0;padding:0 2px;margin-left:-2px;max-width:100%}
+#more{width:100%;margin:12px 0}
+
+.cell[aria-pressed=true] .chip{color:var(--pale);border-color:var(--pale)}
+.legend{flex-wrap:wrap;margin:14px 0;font-size:13px;gap:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:9px;height:9px;background:var(--tone);border-radius:50%}
+.note{font-size:14px;color:var(--muted)}
+.dayhead{display:flex;align-items:center;gap:12px;margin:19px 0 0;color:var(--muted);font:italic 18px/1.3 Georgia,serif}
+.dayhead::after{content:"";height:1px;background:currentColor;opacity:.38;flex:1}
+.card{border-top:1px solid var(--line);padding:14px 0 18px}
+.dayhead+.card{border-top:none}.dayhead+.note{margin:12px 0}.card .row{margin:6px 0 0;justify-content:flex-start;flex-wrap:wrap;gap:3px 12px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+.tag::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.when{font-size:14px;font-weight:600}
+.place{margin:7px 0 5px;font-size:15px}
+.place a{display:inline-block}
+.registration{color:var(--ink);font-weight:650}
+.detail{color:var(--muted);font-size:14px}
+.actions{margin-top:5px;flex-wrap:wrap;gap:0 17px}
+.action{font-size:13px;font-weight:550;padding:8px 0;display:inline-block}
+.small{font-size:12px}
+#today:hover{background:#275f4c}
+@media(max-width:1000px){.layout{grid-template-columns:1.1fr 1fr}.cell{min-height:89px}.chip,.venue{font-size:10px}}
+@media(max-width:820px){
+.layout{display:block}.month{position:static;max-height:none;overflow:visible}header::after{display:none}header{padding-top:17px;padding-bottom:15px;gap:11px}
+header::before{width:34px;font-size:34px;border-radius:10px}
+.bar{gap:8px;padding:9px 0;margin-bottom:14px}select,#today{font-size:13px}
+.grid{gap:1px}.cell{min-height:49px;align-items:flex-start;justify-content:center;display:flex;flex-flow:row wrap;gap:0;text-align:center;padding:6px 1px 1px;line-height:1.1;align-content:start}
+.venue{display:none}.number{display:block;width:100%;padding:0}.chip{border:0;font-size:0;width:7px;height:7px;padding:0;display:inline-block;margin:6px 1px 0;border-radius:50%;background:var(--tone);vertical-align:middle}
+.cell[aria-pressed=true] .chip{background:var(--pale)}
+.row{margin-bottom:9px}.legend{margin:10px 0 16px;gap:11px;font-size:12px}
+.dayhead{margin-top:14px}
+.agenda{border-top:1px solid var(--line);padding-top:14px;scroll-margin:10px}
+}
+@media(max-width:440px){select,#today{padding:0 7px}.card{padding:12px 0}h1{font-size:clamp(22px,6.6vw,29px)}.action{font-size:12px}.controls button{width:38px}}
+@media(max-height:1040px){.month{position:static}}
+main{padding-bottom:28px}
+.subscribe{position:relative;margin-left:auto;font-size:14px}
+.subscribe summary{cursor:pointer;font-weight:630;padding:10px 4px;list-style:none}
+.subscribe summary::-webkit-details-marker{display:none}
+.subscribe summary::after{content:' ▾'}
+.subscribe[open] summary::after{content:' ▴'}
+#today{margin-left:4px}
+#options{position:absolute;right:-62px;top:calc(100% + 5px);z-index:4;background:var(--cream);border:1px solid var(--line);border-top:2px solid var(--ink);padding:8px 17px 16px;width:min(304px,91vw);box-shadow:0 8px 24px #153c3214}
+#options a{display:block;padding:10px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+#options a:hover{text-decoration:underline}
+#options label{font-size:13px;display:block;margin:12px 0 5px;color:var(--muted)}
+#options input{font:inherit;font-size:13px;color:inherit;width:100%;padding:9px;background:var(--paper);border:1px solid var(--line)}
+@media(max-width:440px){.subscribe{font-size:13px}#today{margin-left:0}#options{right:-58px}}
+@media(max-width:360px){#filter{max-width:110px}}
+.search{display:flex;align-items:center;position:relative;flex:1 1 190px;max-width:370px}
+.search svg{position:absolute;left:12px;color:var(--muted);pointer-events:none}
+#search{appearance:none;width:100%;min-width:0;border:1px solid var(--line);border-radius:3px;background:var(--cream);color:inherit;font:inherit;font-size:16px;height:40px;padding:0 36px 0 38px}
+#search::-webkit-search-cancel-button{display:none}
+#search::placeholder{color:var(--muted);font-size:14px}
+#clear{position:absolute;right:0;width:38px;border:0;padding:0;font-size:21px;font-weight:400}
+#matches{flex-basis:100%;font-size:14px;color:var(--muted)}
+#matches:empty{display:none}
+#matches button{border:0;min-height:32px;padding:0;text-align:left;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:670px){.search{flex-basis:100%;max-width:none}.bar{column-gap:7px}}
+.textLink{padding:0;border:0;margin:4px 18px 0 0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+</style>
+<div class="bar">
+<div class="search" role="search">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" id="search" placeholder="Search events, places or days" aria-label="Search events, places or days" autocomplete="off" enterkeyhint="search">
+<button id="clear" aria-label="Clear search" hidden>×</button>
+</div>
+<select id="filter" aria-label="Event type"><option value="">All events</option><option value="play">Casual play</option><option value="learn">Lessons</option><option value="match">Tournaments</option><option value="free">Free games</option></select>
+<details class="subscribe">
+<summary>Subscribe</summary>
+<div id="options">
+<a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fartifacts.celorga.io%2Fp%2F-tgH-igwvwSHibK6kdH_iSewIYGNt2Et%2Foakland-chess.ics" target="_blank" rel="noopener">Google Calendar ↗</a>
+<a href="webcal://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics" target="_blank" rel="noopener">Apple Calendar ↗</a>
+<a href="https://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics" target="_blank" rel="noopener">Full schedule (.ics) ↓</a>
+<label for="feed">Calendar URL</label>
+<input id="feed" readonly value="https://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics">
+</div>
+</details>
+<button id="today">Today</button>
+<div id="matches" role="status" aria-live="polite"></div>
+</div>
+<div class="layout">
+<section class="month" aria-label="Month">
+<div class="row"><h2><select id="jump" aria-label="Jump to month"></select></h2><div class="controls"><button id="back" aria-label="Previous month">‹</button><button id="forward" aria-label="Next month">›</button></div></div>
+<div class="grid" id="grid"></div>
+<div class="legend"><span class="play"><i></i>Casual play</span><span class="learn"><i></i>Lessons</span><span class="match"><i></i>Tournament</span></div>
+</section>
+<section class="agenda" aria-label="Upcoming events">
+<div class="row"><h2 id="week" aria-live="polite"></h2><div class="controls"><button id="prev" aria-label="Previous week">‹</button><button id="next" aria-label="Next week">›</button></div></div>
+<div id="list"></div>
+<button id="more">Show another week</button>
+</section>
+</div>
+<noscript>Enable JavaScript for the calendar. Regular games include Monday at 6 pm at Drake’s Dealership, Wednesday at 7 pm at 7th West, Saturday noon–3 pm at Lakeview Library and Sunday 2–6 pm at It’s Your Move Games.</noscript>
+<script>
+// Dates are Oakland civil dates. Use 0 for Sunday through 6 for Saturday.
+// A dates list replaces the weekly rule. Weeks counts from the first such day of the month.
+const shop = ['It’s Your Move Games','4920 Telegraph Ave, Suite B','https://www.itsyourmoveoakland.com/chess'];
+const games = [
+ {dates:['2026-12-24'], start:'16:00', end:'18:00', type:'match', id:'BMCLYouth', site:'BMCL', activity:'Youth tournament', title:'BMCL Youth Chess Tournament', fee:'Free',
+ venue:['Black Men’s Chess League','330 2nd St','https://chess-bar.com/meetup/xSzLChEtg9eClZRaheLz/'],
+ info:'Five rapid games, 10 minutes per player with no increment. Register on ChessBar and confirm by email. Check with the organizer before heading out on Christmas Eve.'},
+ {day:1, type:'play', id:'DoubleStandard', site:'Double Standard', activity:'Game night', title:'Monday game night', fee:'21+',
+ venue:['The Double Standard','2424 Telegraph Ave','https://www.doublestandardbar.com/visit'],
+ info:'Chess, dominoes and other games. The bar opens at 4 pm. No separate start time is listed for games.'},
+ {day:3, start:'19:00', end:'22:00', type:'play', id:'SeventhWest', site:'7th West', activity:'Open play', title:'Chess at 7th West', fee:'Free',
+ venue:['7th West','1255 7th St','https://sites.google.com/view/eastbaychess/home'],
+ info:'Part of the Wednesday board game night. East Bay Chess lists 7 pm. It’s Your Move lists 6:30 pm. Check Wednesday hours with the venue before going.',
+ extra:['https://www.7thwest.com/eventsat7thwest','Venue events ↗']},
+ {day:1, start:'18:00', end:'20:00', type:'play', id:'Drakes', site:'Drake’s', activity:'ChessBar', title:'ChessBar', fee:'Free',
+ venue:['Drake’s Dealership','2325 Broadway','https://chess-bar.com/chess/united-states/bay-area/drake-s-dealership/'],
+ app:'https://chess-bar.com/chessbarapp/', signup:'Register in the ChessBar app before you go.',
+ info:'You can also sign up online. Bring the app for pairings and the game clock. All levels welcome.'},
+ {day:6, start:'12:00', end:'15:00', type:'play', id:'Lakeview', site:'Lakeview', activity:'Open play', title:'Lakeview Chess Club', fee:'Free',
+ venue:['Lakeview Branch Library','550 El Embarcadero','https://oaklandlibrary.bibliocommons.com/v2/events?q=Lakeview+Chess+Club'],
+ info:'All ages, from first-timers to experienced players.'},
+ {day:0, start:'12:00', end:'13:00', type:'learn', id:'Beginner', site:'It’s Your Move', activity:'Beginner lesson', title:'Beginner lesson', fee:'$10',venue:shop,info:'First lesson free. Drop in or sign up ahead.'},
+ {day:0, start:'13:00', end:'14:00', type:'learn', id:'Intermediate', site:'It’s Your Move', activity:'Intermediate lesson', title:'Intermediate lesson', fee:'$15',venue:shop,info:'Stay for casual games at 2 pm for a separate table fee.'},
+ {day:0, start:'14:00', end:'18:00', type:'play', id:'YourMove', site:'It’s Your Move', activity:'Open play', title:'Chess Sundays', fee:'$5',
+ venue:[shop[0],shop[1],'https://www.meetup.com/its-your-move-games-sunday-chess-club-meet-up/'],
+ info:'All ages and levels. Bring a board or clock if you have one.'},
+ {day:3, start:'15:30', end:'18:00', type:'learn', id:'Youth', site:'It’s Your Move', activity:'Youth lesson', title:'After-school chess', fee:'$25',venue:shop,
+ info:'Ages 6–16. Drop-off from 1:45 pm, class at 3:30 pm and pickup by 6 pm.'},
+ {dates:['2026-12-15'], end:'23:00', type:'match', id:'Dezis', site:'Dezi’s', activity:'Tournament', start:'21:00', title:'Chess & Cocktails', fee:'21+ · $25 plus fees',
+ venue:['Dezi’s Lounge','1802 Telegraph Ave','https://www.eventbrite.com/e/3rd-chess-cocktails-win-up-to-500-bay-area-prize-tournament-tickets-2006466167319'],
+ info:'Sign in at 9 pm. Games start at 9:30 pm and may run until midnight. Free for spectators.'},
+ {dates:['2026-12-01','2026-12-08'], start:'21:00', type:'match', id:'Dezis', site:'Dezi’s', activity:'Tournament',title:'Chess & Cocktails',fee:'21+',
+ venue:['Dezi’s Lounge','1802 Telegraph Ave','https://www.eventbrite.com/d/ca--oakland/dezi-lounge/'],
+ info:'Prize tournament with DJ Infinite Cuts. Check the date and entry fee on Eventbrite.'},
+ {day:4, weeks:[3], start:'15:30', end:'17:00', type:'play', id:'Eastmont', site:'Eastmont', activity:'Teen club', title:'Eastmont Chess Club', fee:'Teens',
+ venue:['Eastmont Branch Library','7200 Bancroft Ave, Suite 211','https://oaklandlibrary.bibliocommons.com/v2/events?q=Eastmont+Chess+Club'],
+ info:'Third Thursday of the month. Practice, tips from Mr. J and tournament-style play. Drivers can enter at 7200 Foothill Blvd.'},
+];
+const $=id=>document.getElementById(id), zone='America/Los_Angeles';
+const local=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const iso=d=>d.toISOString().slice(0,10);
+const today=()=>new Date(local.format(new Date()).slice(0,10)+'T00:00:00Z');
+const add=(d,i)=>new Date(+d+i*86400000);
+const fmt=(d,f)=>d.toLocaleDateString('en-US',{...f,timeZone:'UTC'});
+const shortDate=d=>fmt(d,{month:'short',day:'numeric'});
+const longDate=d=>fmt(d,{weekday:'long',month:'long',day:'numeric'});
+const clock=s=>!s?'Evening':((+s.slice(0,2)%12)||12)+(s.endsWith(':00')?'':s.slice(2))+(s<'12'?' am':' pm');
+const label={play:'Casual play',learn:'Lesson',match:'Tournament'};
+let selected=today();
+const search=$('search');
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const areas={BMCLYouth:'Jack London Square',DoubleStandard:'Uptown Kono',Drakes:'Uptown',SeventhWest:'West Oakland',Lakeview:'Lake Merritt Grand Lake',Dezis:'Uptown Fox Theater',Eastmont:'East Oakland'};
+const weekday=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const index=new Map(games.map(g=>[g,normalize([g.title,g.site,g.activity,g.venue[0],g.venue[1],g.venue[0]===shop[0]?'Temescal':areas[g.id],label[g.type],g.fee,g.info,clock(g.start),g.end&&clock(g.end),'Oakland chess'].join(' '))]));
+let terms=[];
+function matches(g,d){
+ if(!terms.length)return true;
+ const day=weekday[d.getUTCDay()].toLowerCase();
+ const words=index.get(g);
+ return terms.every(t=>/^(sun|mon|tue|wed|thu|fri|sat)$/.test(t)?day.startsWith(t):day.startsWith(t)||day+'s'===t||words.includes(t));
+}
+function events(d){
+ const f=$('filter').value;
+ return games.filter(g=>
+ (!f||f===g.type||(f==='free'&&g.fee==='Free'))&&
+ (g.dates?g.dates.includes(iso(d)):g.day===d.getUTCDay()&&(!g.weeks||g.weeks.includes(Math.ceil(d.getUTCDate()/7))))&&
+ !g.skip?.includes(iso(d))&&matches(g,d)).sort((a,b)=>(a.start||'24:00').localeCompare(b.start||'24:00'));
+}
+function el(tag,cls,txt){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;
+}
+function link(url,txt,cls=''){
+ const a=el('a',cls,txt);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function utc(d,time){
+ const guess=Date.parse(iso(d)+'T'+time+':00Z');
+ const wall=Date.parse(local.format(guess).replace(' ','T')+':00Z');
+ return new Date(guess+(guess-wall));
+}
+const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const esc=s=>s.replace(/[\\;,]/g,c=>'\\'+c);
+ const fold=s=>{let out='',n=0;for(const c of s){const size=new TextEncoder().encode(c).length;if(n+size>75){out+='\r\n ';n=1}out+=c;n+=size}return out};
+// Republish calendarFeed() at the existing subscription URL whenever games change.
+function calendarFeed(){
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oakland Chess Calendar//EN','CALSCALE:GREGORIAN',
+ 'X-WR-CALNAME:Oakland Chess Calendar','X-WR-TIMEZONE:'+zone,
+ 'BEGIN:VTIMEZONE','TZID:'+zone,'BEGIN:DAYLIGHT','DTSTART:20070311T020000',
+ 'TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
+ 'BEGIN:STANDARD','DTSTART:20071104T020000','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST',
+ 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
+ const weekdays=['SU','MO','TU','WE','TH','FR','SA'];
+ const localTime=(date,time)=>date.replaceAll('-','')+(time?'T'+time.replace(':','')+'00':'');
+ const published=stamp(new Date());
+ for(const g of games){
+  const weekday=weekdays[g.day];
+  const rule=g.weeks?'FREQ=MONTHLY;BYDAY='+g.weeks.map(n=>n+weekday).join(','):'FREQ=WEEKLY;BYDAY='+weekday;
+  let first=new Date(g.from||'2026-12-01');
+  if(!g.dates){
+   while(first.getUTCDay()!==g.day||(g.weeks&&!g.weeks.includes(Math.ceil(first.getUTCDate()/7))))first=add(first,1);
+  }
+  for(const date of g.dates||[iso(first)]){
+   const param=g.start?';TZID='+zone+':':';VALUE=DATE:';
+   const summary=(g.start?'':'Evening · ')+g.title+(g.title.includes(g.site)?'':' — '+g.site);
+   const description=[g.signup,g.fee,g.info,g.venue[2]].filter(Boolean).join(' ');
+   lines.push('BEGIN:VEVENT','UID:'+g.id+(g.dates?'-'+date:'')+'@oakland-chess.celorga.io',
+     'DTSTAMP:'+published,'DTSTART'+param+localTime(date,g.start));
+   if(g.end)lines.push('DTEND'+param+localTime(date,g.end));
+   else if(g.start)lines.push('DURATION:PT1H');
+   if(!g.dates)lines.push('RRULE:'+rule);
+   for(const skip of g.skip||[])lines.push('EXDATE'+param+localTime(skip,g.start));
+   lines.push('SUMMARY:'+esc(summary),'LOCATION:'+esc(g.venue[0]+', '+g.venue[1]+', Oakland, CA'),
+     'DESCRIPTION:'+esc(description),'URL:'+g.venue[2],'TRANSP:TRANSPARENT','END:VEVENT');
+  }
+ }
+ return [...lines,'END:VCALENDAR',''].map(fold).join('\r\n');
+}
+function invite(g,d){
+ const begin=utc(d,g.start), end=g.end?utc(d,g.end):new Date(+begin+3600000);
+ const location=g.venue[0]+', '+g.venue[1]+', Oakland, CA';
+ const desc=[g.signup,g.fee,g.info,!g.end?'End time unknown. This invite holds one hour.':'',g.venue[2]].filter(Boolean).join(' ');
+ const google=new URLSearchParams({action:'TEMPLATE',text:g.title,location,details:desc,dates:stamp(begin)+'/'+stamp(end),ctz:zone});
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oakland Chess Calendar//EN','BEGIN:VEVENT',
+ 'UID:'+stamp(begin)+'-'+g.id+'@oakland-chess.celorga.io',
+ 'DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(begin),'DTEND:'+stamp(end),
+ 'SUMMARY:'+esc(g.title),'LOCATION:'+esc(location),'DESCRIPTION:'+esc(desc),'URL:'+g.venue[2],
+ 'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+ const file=el('a','action','iCal (.ics)');
+ file.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+ file.download='oakland-chess-'+iso(d)+'-'+g.start.replace(':','')+'.ics';
+ return [link('https://calendar.google.com/calendar/render?'+google,'Google Calendar','action'),file];
+}
+function card(g,d){
+ const a=el('article','card '+g.type),r=el('div','row');
+ r.append(el('span','when',clock(g.start)+(g.end?' – '+clock(g.end):'')+(g.fee?'  ·  '+g.fee:'')),el('span','tag',label[g.type]));
+ a.append(el('h3','',g.title),r);
+ const p=el('p','place',g.venue[0]+' · ');
+ p.append(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.venue[1]+', Oakland, CA'),g.venue[1]+' ↗'));
+ a.append(p);
+ if(g.signup){
+   const call=el('p','detail');
+   call.append(link(g.app,g.signup,'registration'));
+   a.append(call);
+ }
+ a.append(el('p','detail',g.info));
+ const actions=el('div','actions');
+ actions.append(link(g.venue[2],g.signup?'Register online ↗':'Host listing ↗','action'));
+ if(g.extra)actions.append(link(...g.extra,'action'));
+ if(g.start)actions.append(...invite(g,d));
+ a.append(actions);
+ if(g.start&&!g.end)a.append(el('p','detail small','No posted end time. Calendar invites reserve one hour.'));
+ return a;
+}
+function searchSummary(){
+ const status=$('matches');
+ status.replaceChildren();
+ $('clear').hidden=!search.value;
+ if(!terms.length)return;
+ let date,game;
+ for(let i=0;i<=366;i++){
+   date=add(selected,i);
+   game=events(date)[0];
+   if(game)break;
+ }
+ if(!game){
+   status.textContent=$('filter').value?'No upcoming matches in this category. Try All events.':'No matches within a year of '+shortDate(selected)+'.';
+   return;
+ }
+ const go=el('button','',fmt(date,{weekday:'short',month:'short',day:'numeric'})+' · '+game.title+' · '+clock(game.start)+' →');
+ go.onclick=()=>{
+   selected=date;render();
+   const agenda=document.querySelector('.agenda');
+   agenda.tabIndex=-1;agenda.focus({preventScroll:true});agenda.scrollIntoView({block:'start'});
+ };
+ status.append(go);
+}
+function render(days=7){
+ const query=normalize(search.value);
+ terms=query?query.split(' '):[];
+ searchSummary();
+ const now=today(),month=selected.getUTCMonth(),first=new Date(Date.UTC(selected.getUTCFullYear(),month,1));
+ const start=add(first,-((first.getUTCDay()+6)%7)), end=add(selected,days-1);
+ const grid=$('grid'),list=$('list');
+ const jump=$('jump');
+ jump.replaceChildren();
+ const anchor=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1));
+ const months=new Set([iso(first)]);
+ for(let i=-1;i<=12;i++)months.add(iso(new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i,1))));
+ for(const date of [...months].sort())jump.add(new Option(fmt(new Date(date),{month:'long',year:'numeric'}),date));
+ jump.value=iso(first);
+ $('week').textContent=shortDate(selected)+' – '+shortDate(end);
+ grid.replaceChildren();list.replaceChildren();
+ for(const s of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])grid.append(el('div','dow',s));
+ for(let i=0;i<42;i++){
+ const d=add(start,i);
+ if(i>=28&&i%7===0&&d.getUTCMonth()!==month)break;
+ const items=events(d);
+ const b=el('button','cell'+(month!==d.getUTCMonth()?' adjacent':'')+(d>=selected&&d<=end?' range':''));
+ b.append(el('span','number',String(d.getUTCDate())));
+ b.setAttribute('aria-pressed',+d===+selected);
+ if(+d===+now)b.setAttribute('aria-current','date');
+ const accessible=[longDate(d),...items.map(g=>g.venue[0]+', '+g.title+' '+clock(g.start))].join(', ');
+ b.setAttribute('aria-label',accessible);b.title=accessible;
+ let venue='';
+ for(const g of items){
+   if(venue!==g.site)b.append(el('span','venue',g.site));
+   venue=g.site;
+   b.append(el('span','chip '+g.type,g.activity));
+ }
+ b.onclick=()=>{selected=d;render();grid.querySelector('[aria-pressed=true]').focus({preventScroll:true});if(matchMedia('(max-width:820px)').matches&&document.querySelector('.agenda').getBoundingClientRect().top>innerHeight-250)document.querySelector('.agenda').scrollIntoView({block:'start'})};
+ grid.append(b);
+ }
+ let count=0;
+ for(let i=0;i<days;i++){
+ const d=add(selected,i), items=events(d);
+ if(items.length||(!terms.length&&i%7===0)){
+   const head=el('h4','dayhead',(+d===+now?'Today · ':'')+longDate(d));
+   head.dataset.offset=i;list.append(head);
+ }
+ if(!terms.length&&i%7===0&&!items.length)list.append(el('p','note','No events listed for this day.'));
+ for(const g of items){list.append(card(g,d));count++}
+ }
+ $('more').hidden=!count;
+ $('more').textContent='Show '+shortDate(add(end,1))+' – '+shortDate(add(end,7))+' ↓';
+ $('more').onclick=()=>{
+   const y=$('more').getBoundingClientRect().top;
+   render(days+7);
+   const heading=[...list.querySelectorAll('[data-offset]')].find(h=>Number(h.dataset.offset)>=days);
+   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollBy(0,heading.getBoundingClientRect().top-Math.min(y,60))}
+ };
+ if(!count){
+ list.append(el('p','note','No matching events in this period.'));
+ const next=$('matches').querySelector('button');
+ if(next){const jump=el('button','textLink','Jump to next match →');jump.onclick=next.onclick;list.append(jump)}
+ if(!terms.length&&$('filter').value==='match'){
+   const links=el('div','actions');
+   links.append(link('https://www.eventbrite.com/d/ca--oakland/dezi-lounge/','Dezi’s listings ↗','action'),link('https://partiful.com/u/HJ1pdC7n6XhZNlFgxpuq','BMCL events ↗','action'));
+   list.append(links);
+ }
+ const reset=el('button','textLink','Show all events');reset.onclick=()=>{$('filter').value='';search.value='';render()};list.append(reset);
+ }
+}
+function changeMonth(n){selected=new Date(Date.UTC(selected.getUTCFullYear(),selected.getUTCMonth()+n,1));render()}
+$('jump').onchange=()=>{selected=new Date($('jump').value);render()};
+$('back').onclick=()=>changeMonth(-1);$('forward').onclick=()=>changeMonth(1);
+$('next').onclick=()=>{selected=add(selected,7);render()};
+$('prev').onclick=()=>{selected=add(selected,-7);render()};
+$('today').onclick=()=>{selected=today();render()};
+$('filter').onchange=()=>render();
+function clearSearch(){search.value='';render();search.focus()}
+$('clear').onclick=clearSearch;
+search.oninput=()=>render();
+search.onkeydown=e=>{
+ if(e.key==='Escape'){e.preventDefault();clearSearch()}
+ if(e.key==='Enter'&&!e.isComposing)$('matches').querySelector('button')?.click();
+};
+const subscription=document.querySelector('.subscribe');
+$('feed').onclick=()=>$('feed').select();
+document.addEventListener('click',e=>{if(!subscription.contains(e.target))subscription.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&subscription.open){subscription.open=false;subscription.querySelector('summary').focus()}});
+render();
+</script>
+#+end_export
