@@ -1,7 +1,11 @@
 #+TITLE: Oakland Chess Calendar
 #+DESCRIPTION: Find casual games, lessons and tournaments in Oakland. Pick a date for times, directions and calendar invites.
 #+HTML_HEAD_EXTRA: <meta name="referrer" content="no-referrer">
-#+HTML_HEAD_EXTRA: <link rel="alternate" type="text/calendar" title="Oakland Chess Calendar" href="https://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics">
+#+HTML_HEAD_EXTRA: <link rel="alternate" type="text/calendar" title="Oakland Chess Calendar" href="https://avi.press/oakland-chess.ics">
+
+# The Pages build runs scripts/oakland_chess.py via scripts/og_pipeline.py.
+# To preview both outputs locally, run python3 scripts/oakland_chess.py and
+# celorga publish homepage --config ./org2.json --apply from the repository root.
 
 #+begin_export html
 <style>
@@ -124,11 +128,11 @@ main{padding-bottom:28px}
 <details class="subscribe">
 <summary>Subscribe</summary>
 <div id="options">
-<a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fartifacts.celorga.io%2Fp%2F-tgH-igwvwSHibK6kdH_iSewIYGNt2Et%2Foakland-chess.ics" target="_blank" rel="noopener">Google Calendar ↗</a>
-<a href="webcal://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics" target="_blank" rel="noopener">Apple Calendar ↗</a>
-<a href="https://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics" target="_blank" rel="noopener">Full schedule (.ics) ↓</a>
+<a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Favi.press%2Foakland-chess.ics" target="_blank" rel="noopener">Google Calendar ↗</a>
+<a href="webcal://avi.press/oakland-chess.ics" target="_blank" rel="noopener">Apple Calendar ↗</a>
+<a href="https://avi.press/oakland-chess.ics" target="_blank" rel="noopener">Full schedule (.ics) ↓</a>
 <label for="feed">Calendar URL</label>
-<input id="feed" readonly value="https://artifacts.celorga.io/p/-tgH-igwvwSHibK6kdH_iSewIYGNt2Et/oakland-chess.ics">
+<input id="feed" readonly value="https://avi.press/oakland-chess.ics">
 </div>
 </details>
 <button id="today">Today</button>
@@ -147,45 +151,171 @@ main{padding-bottom:28px}
 </section>
 </div>
 <noscript>Enable JavaScript for the calendar. Regular games include Monday at 6 pm at Drake’s Dealership, Wednesday at 7 pm at 7th West, Saturday noon–3 pm at Lakeview Library and Sunday 2–6 pm at It’s Your Move Games.</noscript>
+<!-- Edit events here. Keep IDs stable for subscribers. Use dates for individual
+     events, or day (Sunday = 0) with optional weeks, from and skip for series. -->
+<script type="application/json" id="games">
+[
+  {
+    "dates": ["2026-12-24"],
+    "start": "16:00",
+    "end": "18:00",
+    "type": "match",
+    "id": "BMCLYouth",
+    "site": "BMCL",
+    "activity": "Youth tournament",
+    "title": "BMCL Youth Chess Tournament",
+    "fee": "Free",
+    "venue": ["Black Men’s Chess League", "330 2nd St", "https://chess-bar.com/meetup/xSzLChEtg9eClZRaheLz/"],
+    "info": "Five rapid games, 10 minutes per player with no increment. Register on ChessBar and confirm by email. Check with the organizer before heading out on Christmas Eve."
+  },
+  {
+    "day": 1,
+    "type": "play",
+    "id": "DoubleStandard",
+    "site": "Double Standard",
+    "activity": "Game night",
+    "title": "Monday game night",
+    "fee": "21+",
+    "venue": ["The Double Standard", "2424 Telegraph Ave", "https://www.doublestandardbar.com/visit"],
+    "info": "Chess, dominoes and other games. The bar opens at 4 pm. No separate start time is listed for games."
+  },
+  {
+    "day": 3,
+    "start": "19:00",
+    "end": "22:00",
+    "type": "play",
+    "id": "SeventhWest",
+    "site": "7th West",
+    "activity": "Open play",
+    "title": "Chess at 7th West",
+    "fee": "Free",
+    "venue": ["7th West", "1255 7th St", "https://sites.google.com/view/eastbaychess/home"],
+    "info": "Part of the Wednesday board game night. East Bay Chess lists 7 pm. It’s Your Move lists 6:30 pm. Check Wednesday hours with the venue before going.",
+    "extra": ["https://www.7thwest.com/eventsat7thwest", "Venue events ↗"]
+  },
+  {
+    "day": 1,
+    "start": "18:00",
+    "end": "20:00",
+    "type": "play",
+    "id": "Drakes",
+    "site": "Drake’s",
+    "activity": "ChessBar",
+    "title": "ChessBar",
+    "fee": "Free",
+    "venue": ["Drake’s Dealership", "2325 Broadway", "https://chess-bar.com/chess/united-states/bay-area/drake-s-dealership/"],
+    "app": "https://chess-bar.com/chessbarapp/",
+    "signup": "Register in the ChessBar app before you go.",
+    "info": "You can also sign up online. Bring the app for pairings and the game clock. All levels welcome."
+  },
+  {
+    "day": 6,
+    "start": "12:00",
+    "end": "15:00",
+    "type": "play",
+    "id": "Lakeview",
+    "site": "Lakeview",
+    "activity": "Open play",
+    "title": "Lakeview Chess Club",
+    "fee": "Free",
+    "venue": ["Lakeview Branch Library", "550 El Embarcadero", "https://oaklandlibrary.bibliocommons.com/v2/events?q=Lakeview+Chess+Club"],
+    "info": "All ages, from first-timers to experienced players."
+  },
+  {
+    "day": 0,
+    "start": "12:00",
+    "end": "13:00",
+    "type": "learn",
+    "id": "Beginner",
+    "site": "It’s Your Move",
+    "activity": "Beginner lesson",
+    "title": "Beginner lesson",
+    "fee": "$10",
+    "venue": ["It’s Your Move Games", "4920 Telegraph Ave, Suite B", "https://www.itsyourmoveoakland.com/chess"],
+    "info": "First lesson free. Drop in or sign up ahead."
+  },
+  {
+    "day": 0,
+    "start": "13:00",
+    "end": "14:00",
+    "type": "learn",
+    "id": "Intermediate",
+    "site": "It’s Your Move",
+    "activity": "Intermediate lesson",
+    "title": "Intermediate lesson",
+    "fee": "$15",
+    "venue": ["It’s Your Move Games", "4920 Telegraph Ave, Suite B", "https://www.itsyourmoveoakland.com/chess"],
+    "info": "Stay for casual games at 2 pm for a separate table fee."
+  },
+  {
+    "day": 0,
+    "start": "14:00",
+    "end": "18:00",
+    "type": "play",
+    "id": "YourMove",
+    "site": "It’s Your Move",
+    "activity": "Open play",
+    "title": "Chess Sundays",
+    "fee": "$5",
+    "venue": ["It’s Your Move Games", "4920 Telegraph Ave, Suite B", "https://www.meetup.com/its-your-move-games-sunday-chess-club-meet-up/"],
+    "info": "All ages and levels. Bring a board or clock if you have one."
+  },
+  {
+    "day": 3,
+    "start": "15:30",
+    "end": "18:00",
+    "type": "learn",
+    "id": "Youth",
+    "site": "It’s Your Move",
+    "activity": "Youth lesson",
+    "title": "After-school chess",
+    "fee": "$25",
+    "venue": ["It’s Your Move Games", "4920 Telegraph Ave, Suite B", "https://www.itsyourmoveoakland.com/chess"],
+    "info": "Ages 6–16. Drop-off from 1:45 pm, class at 3:30 pm and pickup by 6 pm."
+  },
+  {
+    "dates": ["2026-12-15"],
+    "end": "23:00",
+    "type": "match",
+    "id": "Dezis",
+    "site": "Dezi’s",
+    "activity": "Tournament",
+    "start": "21:00",
+    "title": "Chess & Cocktails",
+    "fee": "21+ · $25 plus fees",
+    "venue": ["Dezi’s Lounge", "1802 Telegraph Ave", "https://www.eventbrite.com/e/3rd-chess-cocktails-win-up-to-500-bay-area-prize-tournament-tickets-2006466167319"],
+    "info": "Sign in at 9 pm. Games start at 9:30 pm and may run until midnight. Free for spectators."
+  },
+  {
+    "dates": ["2026-12-01", "2026-12-08"],
+    "start": "21:00",
+    "type": "match",
+    "id": "Dezis",
+    "site": "Dezi’s",
+    "activity": "Tournament",
+    "title": "Chess & Cocktails",
+    "fee": "21+",
+    "venue": ["Dezi’s Lounge", "1802 Telegraph Ave", "https://www.eventbrite.com/d/ca--oakland/dezi-lounge/"],
+    "info": "Prize tournament with DJ Infinite Cuts. Check the date and entry fee on Eventbrite."
+  },
+  {
+    "day": 4,
+    "weeks": [3],
+    "start": "15:30",
+    "end": "17:00",
+    "type": "play",
+    "id": "Eastmont",
+    "site": "Eastmont",
+    "activity": "Teen club",
+    "title": "Eastmont Chess Club",
+    "fee": "Teens",
+    "venue": ["Eastmont Branch Library", "7200 Bancroft Ave, Suite 211", "https://oaklandlibrary.bibliocommons.com/v2/events?q=Eastmont+Chess+Club"],
+    "info": "Third Thursday of the month. Practice, tips from Mr. J and tournament-style play. Drivers can enter at 7200 Foothill Blvd."
+  }
+]
+</script>
 <script>
-// Dates are Oakland civil dates. Use 0 for Sunday through 6 for Saturday.
-// A dates list replaces the weekly rule. Weeks counts from the first such day of the month.
-const shop = ['It’s Your Move Games','4920 Telegraph Ave, Suite B','https://www.itsyourmoveoakland.com/chess'];
-const games = [
- {dates:['2026-12-24'], start:'16:00', end:'18:00', type:'match', id:'BMCLYouth', site:'BMCL', activity:'Youth tournament', title:'BMCL Youth Chess Tournament', fee:'Free',
- venue:['Black Men’s Chess League','330 2nd St','https://chess-bar.com/meetup/xSzLChEtg9eClZRaheLz/'],
- info:'Five rapid games, 10 minutes per player with no increment. Register on ChessBar and confirm by email. Check with the organizer before heading out on Christmas Eve.'},
- {day:1, type:'play', id:'DoubleStandard', site:'Double Standard', activity:'Game night', title:'Monday game night', fee:'21+',
- venue:['The Double Standard','2424 Telegraph Ave','https://www.doublestandardbar.com/visit'],
- info:'Chess, dominoes and other games. The bar opens at 4 pm. No separate start time is listed for games.'},
- {day:3, start:'19:00', end:'22:00', type:'play', id:'SeventhWest', site:'7th West', activity:'Open play', title:'Chess at 7th West', fee:'Free',
- venue:['7th West','1255 7th St','https://sites.google.com/view/eastbaychess/home'],
- info:'Part of the Wednesday board game night. East Bay Chess lists 7 pm. It’s Your Move lists 6:30 pm. Check Wednesday hours with the venue before going.',
- extra:['https://www.7thwest.com/eventsat7thwest','Venue events ↗']},
- {day:1, start:'18:00', end:'20:00', type:'play', id:'Drakes', site:'Drake’s', activity:'ChessBar', title:'ChessBar', fee:'Free',
- venue:['Drake’s Dealership','2325 Broadway','https://chess-bar.com/chess/united-states/bay-area/drake-s-dealership/'],
- app:'https://chess-bar.com/chessbarapp/', signup:'Register in the ChessBar app before you go.',
- info:'You can also sign up online. Bring the app for pairings and the game clock. All levels welcome.'},
- {day:6, start:'12:00', end:'15:00', type:'play', id:'Lakeview', site:'Lakeview', activity:'Open play', title:'Lakeview Chess Club', fee:'Free',
- venue:['Lakeview Branch Library','550 El Embarcadero','https://oaklandlibrary.bibliocommons.com/v2/events?q=Lakeview+Chess+Club'],
- info:'All ages, from first-timers to experienced players.'},
- {day:0, start:'12:00', end:'13:00', type:'learn', id:'Beginner', site:'It’s Your Move', activity:'Beginner lesson', title:'Beginner lesson', fee:'$10',venue:shop,info:'First lesson free. Drop in or sign up ahead.'},
- {day:0, start:'13:00', end:'14:00', type:'learn', id:'Intermediate', site:'It’s Your Move', activity:'Intermediate lesson', title:'Intermediate lesson', fee:'$15',venue:shop,info:'Stay for casual games at 2 pm for a separate table fee.'},
- {day:0, start:'14:00', end:'18:00', type:'play', id:'YourMove', site:'It’s Your Move', activity:'Open play', title:'Chess Sundays', fee:'$5',
- venue:[shop[0],shop[1],'https://www.meetup.com/its-your-move-games-sunday-chess-club-meet-up/'],
- info:'All ages and levels. Bring a board or clock if you have one.'},
- {day:3, start:'15:30', end:'18:00', type:'learn', id:'Youth', site:'It’s Your Move', activity:'Youth lesson', title:'After-school chess', fee:'$25',venue:shop,
- info:'Ages 6–16. Drop-off from 1:45 pm, class at 3:30 pm and pickup by 6 pm.'},
- {dates:['2026-12-15'], end:'23:00', type:'match', id:'Dezis', site:'Dezi’s', activity:'Tournament', start:'21:00', title:'Chess & Cocktails', fee:'21+ · $25 plus fees',
- venue:['Dezi’s Lounge','1802 Telegraph Ave','https://www.eventbrite.com/e/3rd-chess-cocktails-win-up-to-500-bay-area-prize-tournament-tickets-2006466167319'],
- info:'Sign in at 9 pm. Games start at 9:30 pm and may run until midnight. Free for spectators.'},
- {dates:['2026-12-01','2026-12-08'], start:'21:00', type:'match', id:'Dezis', site:'Dezi’s', activity:'Tournament',title:'Chess & Cocktails',fee:'21+',
- venue:['Dezi’s Lounge','1802 Telegraph Ave','https://www.eventbrite.com/d/ca--oakland/dezi-lounge/'],
- info:'Prize tournament with DJ Infinite Cuts. Check the date and entry fee on Eventbrite.'},
- {day:4, weeks:[3], start:'15:30', end:'17:00', type:'play', id:'Eastmont', site:'Eastmont', activity:'Teen club', title:'Eastmont Chess Club', fee:'Teens',
- venue:['Eastmont Branch Library','7200 Bancroft Ave, Suite 211','https://oaklandlibrary.bibliocommons.com/v2/events?q=Eastmont+Chess+Club'],
- info:'Third Thursday of the month. Practice, tips from Mr. J and tournament-style play. Drivers can enter at 7200 Foothill Blvd.'},
-];
+const games=JSON.parse(document.getElementById('games').textContent);
 const $=id=>document.getElementById(id), zone='America/Los_Angeles';
 const local=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const iso=d=>d.toISOString().slice(0,10);
@@ -201,7 +331,7 @@ const search=$('search');
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const areas={BMCLYouth:'Jack London Square',DoubleStandard:'Uptown Kono',Drakes:'Uptown',SeventhWest:'West Oakland',Lakeview:'Lake Merritt Grand Lake',Dezis:'Uptown Fox Theater',Eastmont:'East Oakland'};
 const weekday=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const index=new Map(games.map(g=>[g,normalize([g.title,g.site,g.activity,g.venue[0],g.venue[1],g.venue[0]===shop[0]?'Temescal':areas[g.id],label[g.type],g.fee,g.info,clock(g.start),g.end&&clock(g.end),'Oakland chess'].join(' '))]));
+const index=new Map(games.map(g=>[g,normalize([g.title,g.site,g.activity,g.venue[0],g.venue[1],g.site==='It’s Your Move'?'Temescal':areas[g.id],label[g.type],g.fee,g.info,clock(g.start),g.end&&clock(g.end),'Oakland chess'].join(' '))]));
 let terms=[];
 function matches(g,d){
  if(!terms.length)return true;
@@ -214,7 +344,7 @@ function events(d){
  return games.filter(g=>
  (!f||f===g.type||(f==='free'&&g.fee==='Free'))&&
  (g.dates?g.dates.includes(iso(d)):g.day===d.getUTCDay()&&(!g.weeks||g.weeks.includes(Math.ceil(d.getUTCDate()/7))))&&
- !g.skip?.includes(iso(d))&&matches(g,d)).sort((a,b)=>(a.start||'24:00').localeCompare(b.start||'24:00'));
+ (!g.from||iso(d)>=g.from)&&!g.skip?.includes(iso(d))&&matches(g,d)).sort((a,b)=>(a.start||'24:00').localeCompare(b.start||'24:00'));
 }
 function el(tag,cls,txt){
  const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;
@@ -230,40 +360,6 @@ function utc(d,time){
 const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
  const esc=s=>s.replace(/[\\;,]/g,c=>'\\'+c);
  const fold=s=>{let out='',n=0;for(const c of s){const size=new TextEncoder().encode(c).length;if(n+size>75){out+='\r\n ';n=1}out+=c;n+=size}return out};
-// Republish calendarFeed() at the existing subscription URL whenever games change.
-function calendarFeed(){
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oakland Chess Calendar//EN','CALSCALE:GREGORIAN',
- 'X-WR-CALNAME:Oakland Chess Calendar','X-WR-TIMEZONE:'+zone,
- 'BEGIN:VTIMEZONE','TZID:'+zone,'BEGIN:DAYLIGHT','DTSTART:20070311T020000',
- 'TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
- 'BEGIN:STANDARD','DTSTART:20071104T020000','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST',
- 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
- const weekdays=['SU','MO','TU','WE','TH','FR','SA'];
- const localTime=(date,time)=>date.replaceAll('-','')+(time?'T'+time.replace(':','')+'00':'');
- const published=stamp(new Date());
- for(const g of games){
-  const weekday=weekdays[g.day];
-  const rule=g.weeks?'FREQ=MONTHLY;BYDAY='+g.weeks.map(n=>n+weekday).join(','):'FREQ=WEEKLY;BYDAY='+weekday;
-  let first=new Date(g.from||'2026-12-01');
-  if(!g.dates){
-   while(first.getUTCDay()!==g.day||(g.weeks&&!g.weeks.includes(Math.ceil(first.getUTCDate()/7))))first=add(first,1);
-  }
-  for(const date of g.dates||[iso(first)]){
-   const param=g.start?';TZID='+zone+':':';VALUE=DATE:';
-   const summary=(g.start?'':'Evening · ')+g.title+(g.title.includes(g.site)?'':' — '+g.site);
-   const description=[g.signup,g.fee,g.info,g.venue[2]].filter(Boolean).join(' ');
-   lines.push('BEGIN:VEVENT','UID:'+g.id+(g.dates?'-'+date:'')+'@oakland-chess.celorga.io',
-     'DTSTAMP:'+published,'DTSTART'+param+localTime(date,g.start));
-   if(g.end)lines.push('DTEND'+param+localTime(date,g.end));
-   else if(g.start)lines.push('DURATION:PT1H');
-   if(!g.dates)lines.push('RRULE:'+rule);
-   for(const skip of g.skip||[])lines.push('EXDATE'+param+localTime(skip,g.start));
-   lines.push('SUMMARY:'+esc(summary),'LOCATION:'+esc(g.venue[0]+', '+g.venue[1]+', Oakland, CA'),
-     'DESCRIPTION:'+esc(description),'URL:'+g.venue[2],'TRANSP:TRANSPARENT','END:VEVENT');
-  }
- }
- return [...lines,'END:VCALENDAR',''].map(fold).join('\r\n');
-}
 function invite(g,d){
  const begin=utc(d,g.start), end=g.end?utc(d,g.end):new Date(+begin+3600000);
  const location=g.venue[0]+', '+g.venue[1]+', Oakland, CA';

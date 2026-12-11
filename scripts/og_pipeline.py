@@ -8,6 +8,8 @@ import textwrap
 import shutil
 from pathlib import Path
 
+import oakland_chess
+
 ROOT = Path(__file__).resolve().parents[1]
 POSTS_DIR = ROOT / "posts"
 OG_DIR = ROOT / "images" / "og"
@@ -128,6 +130,9 @@ def update_org_head(path: Path, block: str):
 
 
 def run_all():
+    # Prepare the calendar alongside the other generated Pages assets.
+    oakland_chess.build()
+
     org_posts = sorted(POSTS_DIR.glob("*.org"))
     run_magick("Avi Press", OG_DIR / "site.png", homepage=True)
 
