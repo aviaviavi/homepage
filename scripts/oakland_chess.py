@@ -80,6 +80,7 @@ def calendar_feed(source):
     seen = set()
     for game in games:
         venue, address, url = game["venue"]
+        city = game.get("city", "Oakland")
         start, end = game.get("start"), game.get("end")
         for value in (start, end):
             if value:
@@ -112,7 +113,7 @@ def calendar_feed(source):
             for skip in game.get("skip", []):
                 lines.append("EXDATE" + param + date.fromisoformat(skip).strftime("%Y%m%d") + clock)
             lines.extend(("SUMMARY:" + escape(title),
-                          "LOCATION:" + escape(f"{venue}, {address}, Oakland, CA"),
+                          "LOCATION:" + escape(f"{venue}, {address}, {city}, CA"),
                           "DESCRIPTION:" + escape(details), "URL:" + url,
                           "TRANSP:TRANSPARENT", "END:VEVENT"))
     lines.append("END:VCALENDAR")

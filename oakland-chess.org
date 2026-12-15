@@ -156,6 +156,19 @@ main{padding-bottom:28px}
 <script type="application/json" id="games">
 [
   {
+    "dates": ["2026-12-19"],
+    "start": "14:00",
+    "end": "17:00",
+    "type": "play",
+    "id": "AddisonHoliday",
+    "site": "The Addison",
+    "activity": "Holiday chess",
+    "title": "Holiday Chess League at The Addison",
+    "city": "Berkeley",
+    "venue": ["The Addison Apartments", "1950 Addison St", "https://www.instagram.com/p/Dg-YJyvJ0hs/"],
+    "info": "The Addison and the Black Men’s Chess League are hosting a holiday chess afternoon in downtown Berkeley."
+  },
+  {
     "dates": ["2026-12-24"],
     "start": "16:00",
     "end": "18:00",
@@ -362,7 +375,7 @@ const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
  const fold=s=>{let out='',n=0;for(const c of s){const size=new TextEncoder().encode(c).length;if(n+size>75){out+='\r\n ';n=1}out+=c;n+=size}return out};
 function invite(g,d){
  const begin=utc(d,g.start), end=g.end?utc(d,g.end):new Date(+begin+3600000);
- const location=g.venue[0]+', '+g.venue[1]+', Oakland, CA';
+ const location=g.venue[0]+', '+g.venue[1]+', '+(g.city||'Oakland')+', CA';
  const desc=[g.signup,g.fee,g.info,!g.end?'End time unknown. This invite holds one hour.':'',g.venue[2]].filter(Boolean).join(' ');
  const google=new URLSearchParams({action:'TEMPLATE',text:g.title,location,details:desc,dates:stamp(begin)+'/'+stamp(end),ctz:zone});
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oakland Chess Calendar//EN','BEGIN:VEVENT',
@@ -380,7 +393,7 @@ function card(g,d){
  r.append(el('span','when',clock(g.start)+(g.end?' – '+clock(g.end):'')+(g.fee?'  ·  '+g.fee:'')),el('span','tag',label[g.type]));
  a.append(el('h3','',g.title),r);
  const p=el('p','place',g.venue[0]+' · ');
- p.append(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.venue[1]+', Oakland, CA'),g.venue[1]+' ↗'));
+ p.append(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.venue[1]+', '+(g.city||'Oakland')+', CA'),g.venue[1]+(g.city?', '+g.city:'')+' ↗'));
  a.append(p);
  if(g.signup){
    const call=el('p','detail');
