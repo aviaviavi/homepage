@@ -518,4 +518,5 @@ document.addEventListener('click',e=>{if(!subscription.contains(e.target))subscr
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&subscription.open){subscription.open=false;subscription.querySelector('summary').focus()}});
 render();
 </script>
+<img alt="" width="1" height="1" hidden referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=88710f57-e0e5-4c62-84b8-f3bf70797a81" />
 #+end_export
