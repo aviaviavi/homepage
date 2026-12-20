@@ -156,6 +156,25 @@ main{padding-bottom:28px}
 <script type="application/json" id="games">
 [
   {
+    "dates": [
+      "2026-12-22"
+    ],
+    "start": "21:00",
+    "end": "23:30",
+    "type": "match",
+    "id": "Dezis",
+    "site": "Dezi’s",
+    "activity": "Tournament",
+    "title": "Chess & Cocktails",
+    "fee": "21+ · $25 plus fees",
+    "venue": [
+      "Dezi’s Lounge",
+      "1802 Telegraph Ave",
+      "https://www.eventbrite.com/e/4th-chess-cocktails-win-up-to-500-bay-area-prize-tournament-tickets-2006467150259"
+    ],
+    "info": "Check in at 9 pm; confirm game-start timing with the organizer. Play may run until midnight. Spectators enter free."
+  },
+  {
     "dates": ["2026-12-19"],
     "start": "14:00",
     "end": "17:00",
