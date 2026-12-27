@@ -294,7 +294,7 @@ main{padding-bottom:28px}
   },
   {
     "day": 3,
-    "start": "15:30",
+    "start": "15:00",
     "end": "18:00",
     "type": "learn",
     "id": "Youth",
@@ -303,7 +303,7 @@ main{padding-bottom:28px}
     "title": "After-school chess",
     "fee": "$25",
     "venue": ["It’s Your Move Games", "4920 Telegraph Ave, Suite B", "https://www.itsyourmoveoakland.com/chess"],
-    "info": "Ages 6–16. Drop-off from 1:45 pm, class at 3:30 pm and pickup by 6 pm."
+    "info": "Youth lessons for beginner to intermediate players, 3–4 pm. Drop-off from 1:45 pm; pickup by 6 pm."
   },
   {
     "dates": ["2026-12-15"],
